@@ -1,256 +1,37 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FitSmart 2.0</title>
+<title>FITSMART 2.0</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0f172a;color:#fff}
-header{padding:24px;text-align:center;background:linear-gradient(135deg,#22c55e,#0ea5e9)}
-h1{margin:0;font-size:36px}
-main{max-width:900px;margin:auto;padding:18px}
-.card{background:#1e293b;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-label{display:block;margin:12px 0 5px;color:#cbd5e1}
-input,select,textarea{width:100%;padding:13px;border:0;border-radius:12px;font-size:16px}
-button{width:100%;padding:14px;border:0;border-radius:12px;background:#22c55e;color:#fff;font-size:16px;font-weight:bold;cursor:pointer;margin-top:14px}
-button.secundario{background:#334155}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}}
-.check{display:flex;gap:10px;align-items:center;background:#0f172a;padding:13px;border-radius:12px;margin:9px 0;color:#fff}
-.check input{width:auto;transform:scale(1.4)}
-.barra{height:18px;background:#334155;border-radius:999px;overflow:hidden}
-.relleno{height:100%;width:0%;background:#22c55e;transition:.3s}
-.grande{font-size:30px;font-weight:bold}
-.oculto{display:none}
-#guardado{color:#86efac;text-align:center;min-height:20px}
-.dia,.comida,.consejo{background:#0f172a;border-left:5px solid #22c55e;border-radius:12px;padding:13px;margin:10px 0}
-.dia b,.comida b{color:#86efac}
-.descanso{border-left-color:#38bdf8}
-</style>
-</head>
-<body>
-<header><h1>💪 FitSmart 2.0</h1><p>Cuéntanos tu problema y creamos tu plan a medida</p></header>
-<main>
-
-<section id="login" class="card">
-<h2>Entrar</h2>
-<p>Escribe tu nombre. Si ya entraste antes, recuperaremos tu plan y tu progreso.</p>
-<label>Nombre de usuario</label>
-<input id="nombre" placeholder="Ejemplo: Alex">
-<button onclick="entrar()">Entrar a FitSmart</button>
-</section>
-
-<section id="app" class="oculto">
-<div class="card">
-<h2 id="saludo">Hola</h2>
-<p id="guardado"></p>
-<div class="barra"><div id="relleno" class="relleno"></div></div>
-<p><span id="porcentaje" class="grande">0%</span> del entrenamiento de hoy completado</p>
-</div>
-
-<div class="card">
-<h2>🗣️ 1. ¿Qué problemas tienes?</h2>
-<label class="check"><input type="checkbox" class="problema" id="p_sobrepeso" value="sobrepeso"> Tengo sobrepeso</label>
-<label class="check"><input type="checkbox" class="problema" id="p_tiempo" value="tiempo"> No tengo tiempo</label>
-<label class="check"><input type="checkbox" class="problema" id="p_cansancio" value="cansancio"> Estoy cansado/a, sin energía</label>
-<label class="check"><input type="checkbox" class="problema" id="p_espalda" value="espalda"> Me duele la espalda o las articulaciones</label>
-<label class="check"><input type="checkbox" class="problema" id="p_ansiedad" value="ansiedad"> Como por ansiedad o estrés</label>
-<label class="check"><input type="checkbox" class="problema" id="p_motivacion" value="motivacion"> Me falta motivación, abandono</label>
-<label class="check"><input type="checkbox" class="problema" id="p_nose" value="nose"> No sé entrenar ni qué comer</label>
-<label class="check"><input type="checkbox" class="problema" id="p_comida" value="comida"> Como mal, mucha comida rápida</label>
-
-<h2>🎯 2. ¿Qué quieres resolver o conseguir?</h2>
-<textarea id="meta" rows="3" placeholder="Ejemplo: bajar 5 kilos, tener energía y no abandonar"></textarea>
-
-<div class="grid">
-<div><label>Objetivo principal</label>
-<select id="objetivo">
-<option value="perder">Perder grasa</option>
-<option value="musculo">Ganar músculo</option>
-<option value="mantener">Mantenerme y estar sano/a</option>
-<option value="resistencia">Tener más resistencia y energía</option>
-</select></div>
-<div><label>Tiempo al día</label>
-<select id="tiempo"><option value="15">15 minutos</option><option value="30">30 minutos</option><option value="45">45 minutos</option><option value="60">1 hora o más</option></select></div>
-<div><label>Tu nivel</label>
-<select id="nivel"><option value="principiante">Principiante</option><option value="intermedio">Intermedio</option><option value="avanzado">Avanzado</option></select></div>
-<div><label>Dónde entrenas</label>
-<select id="lugar"><option value="casa">Casa sin material</option><option value="mancuernas">Casa con mancuernas</option><option value="gimnasio">Gimnasio</option></select></div>
-<div><label>Peso (kg)</label><input id="peso" type="number" step="0.1" placeholder="70"></div>
-<div><label>Altura (cm)</label><input id="altura" type="number" placeholder="175"></div>
-<div><label>Edad</label><input id="edad" type="number" placeholder="25"></div>
-<div><label>Calorías que llevo hoy</label><input id="calorias" type="number" placeholder="1200"></div>
-</div>
-<button onclick="guardar()">Crear / actualizar mi plan a medida</button>
-<div id="resumenPlan"></div>
-</div>
-
-<div class="card">
-<h2>📅 3. Tu plan de entrenamiento semanal</h2>
-<div id="planSemanal"></div>
-</div>
-
-<div class="card">
-<h2>🏋️ Entrenamiento de hoy</h2>
-<div id="rutina"></div>
-</div>
-
-<div class="card">
-<h2>🥗 Tu alimentación según tu objetivo</h2>
-<p id="resumenNutricion"></p>
-<div id="menu"></div>
-<div class="consejo" id="consejo"></div>
-<p style="color:#94a3b8;font-size:13px">Orientación general. Si tienes dolor o alguna enfermedad, consulta a un médico.</p>
-</div>
-
-<div class="card">
-<label>¿Cómo te has sentido hoy?</label>
-<input id="notas" placeholder="Ejemplo: bien, con energía">
-<button class="secundario" onclick="cambiarUsuario()">Cambiar de usuario</button>
-<button class="secundario" onclick="borrarProgreso()">Borrar mi progreso</button>
-</div>
-</section>
-</main>
-
-<script>
-let usuario=localStorage.getItem('fitsmart_usuario_actual')||'';
-const campos=['meta','objetivo','tiempo','nivel','lugar','peso','altura','edad','calorias','notas',
-'p_sobrepeso','p_tiempo','p_cansancio','p_espalda','p_ansiedad','p_motivacion','p_nose','p_comida'];
-
-const planesComida={
- perder:{ajuste:-400,proteina:1.8,titulo:'Perder grasa',comidas:[['Desayuno','Yogur griego + fruta + avena'],['Comida','Pollo, pescado o legumbres + ensalada grande'],['Merienda','Fruta'],['Cena','Tortilla o tofu + verduras']],consejo:'💡 Medio plato de verduras y agua en vez de refrescos.'},
- musculo:{ajuste:300,proteina:2.0,titulo:'Ganar músculo',comidas:[['Desayuno','Huevos + tostada integral + leche'],['Comida','Arroz + pollo, ternera o lentejas'],['Merienda','Batido de leche, plátano y cacahuete'],['Cena','Pasta + salmón, atún o garbanzos']],consejo:'💡 Proteína en cada comida y buen descanso.'},
- mantener:{ajuste:0,proteina:1.6,titulo:'Mantenerme sano/a',comidas:[['Desayuno','Tostada con huevo + fruta'],['Comida','Legumbres o pescado + arroz + ensalada'],['Merienda','Yogur o fruta'],['Cena','Pollo, pescado o tofu + verduras']],consejo:'💡 Equilibrio y constancia, sin perfección.'},
- resistencia:{ajuste:200,proteina:1.6,titulo:'Más resistencia y energía',comidas:[['Desayuno','Avena con leche y plátano'],['Comida','Pasta o arroz + pollo o legumbres'],['Antes de entrenar','Plátano 1 hora antes'],['Cena','Patatas + huevos o pescado']],consejo:'💡 Come hidratos antes de entrenar e hidrátate.'}
-};
-
-function clave(){return 'fitsmart_progreso_'+usuario;}
-function entrar(){const n=document.getElementById('nombre').value.trim().toLowerCase();if(!n){alert('Escribe tu nombre');return;}usuario=n;localStorage.setItem('fitsmart_usuario_actual',usuario);mostrarApp();}
-function mostrarApp(){document.getElementById('login').classList.add('oculto');document.getElementById('app').classList.remove('oculto');document.getElementById('saludo').textContent='Hola, '+usuario+' 👋';cargar();actualizar();}
-function guardar(){
- if(!usuario)return;const datos={};
- campos.forEach(id=>{const el=document.getElementById(id);datos[id]=el.type==='checkbox'?el.checked:el.value;});
- document.querySelectorAll('.ejercicio').forEach(el=>datos[el.id]=el.checked);
- window._guardados=datos;
- localStorage.setItem(clave(),JSON.stringify(datos));
- document.getElementById('guardado').textContent='✅ Plan y progreso guardados';
- actualizar();
-}
-function cargar(){
- try{const datos=JSON.parse(localStorage.getItem(clave())||'{}');window._guardados=datos;
- campos.forEach(id=>{if(id in datos){const el=document.getElementById(id);if(el.type==='checkbox')el.checked=datos[id];else el.value=datos[id];}});}catch(e){}
-}
-function series(){
- const n=document.getElementById('nivel').value;
- return n==='principiante'?2:n==='intermedio'?3:4;
-}
-function ejerciciosBase(){
- const s=series(), lugar=document.getElementById('lugar').value, objetivo=document.getElementById('objetivo').value;
- const espalda=document.getElementById('p_espalda').checked;
- if(espalda) return {
-   fuerza:['Puente de glúteos: '+s+' x 12','Sentadilla a una silla: '+s+' x 10','Plancha con rodillas: '+s+' x 30 seg','Remo con botellas o banda: '+s+' x 12'],
-   cardio:'Caminata suave sin impacto'};
- if(lugar==='gimnasio') return {
-   fuerza:['Prensa o sentadilla: '+s+' x 10','Press banca o máquina pecho: '+s+' x 10','Jalón al pecho: '+s+' x 12','Peso muerto rumano: '+s+' x 10'],
-   cardio: objetivo==='musculo'?'Cardio suave':'Cardio en cinta o bici'};
- if(lugar==='mancuernas') return {
-   fuerza:['Sentadilla con mancuernas: '+s+' x 12','Press de pecho en suelo: '+s+' x 12','Remo con mancuerna: '+s+' x 12','Peso muerto rumano: '+s+' x 12'],
-   cardio:'Marcha rápida o bici'};
- return {
-   fuerza:['Sentadillas: '+s+' x 12','Flexiones (apoya rodillas si hace falta): '+s+' x 12','Zancadas: '+s+' x 10 por pierna','Plancha: '+s+' x 40 seg'],
-   cardio:'Caminata rápida o cardio en casa'};
-}
-function crearPlan(){
- const tiempo=parseInt(document.getElementById('tiempo').value);
- const objetivo=document.getElementById('objetivo').value;
- const problemas=[...document.querySelectorAll('.problema:checked')].map(e=>e.value);
- const base=ejerciciosBase();
- const minutosCardio=Math.max(10,Math.round(tiempo/2));
- let dias;
- if(problemas.includes('tiempo')||tiempo<=15){
-   dias=[['Lunes','Cuerpo completo corto: '+base.fuerza.join(' · ')],
-         ['Martes',base.cardio+': '+minutosCardio+' min'],
-         ['Miércoles','Cuerpo completo corto: '+base.fuerza.join(' · ')],
-         ['Jueves','Descanso activo: caminar 15 min'],
-         ['Viernes','Cuerpo completo corto: '+base.fuerza.join(' · ')],
-         ['Sábado',base.cardio+': '+minutosCardio+' min'],
-         ['Domingo','Descanso']];
- }else if(objetivo==='musculo'){
-   dias=[['Lunes','Pierna y glúteo: '+base.fuerza[0]+' · '+base.fuerza[3]],
-         ['Martes','Pecho y espalda: '+base.fuerza[1]+' · '+base.fuerza[2]],
-         ['Miércoles','Descanso activo: caminar'],
-         ['Jueves','Pierna y glúteo: '+base.fuerza[0]+' · '+base.fuerza[3]],
-         ['Viernes','Pecho, espalda y brazos: '+base.fuerza[1]+' · '+base.fuerza[2]],
-         ['Sábado',base.cardio+': '+minutosCardio+' min suave'],
-         ['Domingo','Descanso']];
- }else if(objetivo==='resistencia'||problemas.includes('cansancio')){
-   dias=[['Lunes',base.cardio+': '+tiempo+' min a ritmo cómodo'],
-         ['Martes','Fuerza suave: '+base.fuerza.join(' · ')],
-         ['Miércoles',base.cardio+': '+minutosCardio+' min + estiramientos'],
-         ['Jueves','Descanso activo'],
-         ['Viernes',base.cardio+': '+tiempo+' min, últimos 5 más rápido'],
-         ['Sábado','Fuerza suave: '+base.fuerza.join(' · ')],
-         ['Domingo','Descanso']];
- }else{
-   dias=[['Lunes','Fuerza cuerpo completo: '+base.fuerza.join(' · ')],
-         ['Martes',base.cardio+': '+tiempo+' min'],
-         ['Miércoles','Fuerza cuerpo completo: '+base.fuerza.join(' · ')],
-         ['Jueves','Descanso activo: caminar y estirar'],
-         ['Viernes','Fuerza + '+base.cardio.toLowerCase()+': '+minutosCardio+' min'],
-         ['Sábado',base.cardio+': '+tiempo+' min'],
-         ['Domingo','Descanso']];
- }
- return {dias,base,problemas};
-}
-function actualizar(){
- const {dias,base,problemas}=crearPlan();
- const meta=document.getElementById('meta').value.trim();
- const objetivoTexto=document.getElementById('objetivo').selectedOptions[0].text;
- document.getElementById('resumenPlan').innerHTML=
-  '<div class="consejo">✅ <b>Tu plan a medida:</b> objetivo «'+objetivoTexto+'», '+
-  document.getElementById('tiempo').value+' min al día, nivel '+document.getElementById('nivel').value+
-  (problemas.length?', teniendo en cuenta tus problemas marcados':'')+'.'+
-  (meta?'<br>🎯 Tu meta: '+meta:'')+'</div>'+
-  (problemas.includes('motivacion')?'<div class="consejo">🔥 Para no abandonar: marca cada día hecho. Tu única tarea es no romper la cadena.</div>':'')+
-  (problemas.includes('ansiedad')?'<div class="consejo">🧠 Antojo por ansiedad: camina 10 min y bebe agua antes de comer.</div>':'')+
-  (problemas.includes('espalda')?'<div class="consejo">🦴 Plan sin saltos ni impacto por tu espalda. Si el dolor continúa, ve al médico.</div>':'');
-
- document.getElementById('planSemanal').innerHTML=dias.map(d=>
-  '<div class="dia'+(d[1].startsWith('Descanso')?' descanso':'')+'"><b>'+d[0]+':</b> '+d[1]+'</div>').join('');
-
- document.getElementById('rutina').innerHTML=base.fuerza.map((e,i)=>{
-   const marcado=window._guardados&&window._guardados['ej'+i]?'checked':'';
-   return '<label class="check"><input type="checkbox" class="ejercicio" id="ej'+i+'" '+marcado+'> '+e+'</label>';
- }).join('');
-
- const ejercicios=document.querySelectorAll('.ejercicio');
- const hechos=document.querySelectorAll('.ejercicio:checked').length;
- const porcentaje=ejercicios.length?Math.round(hechos/ejercicios.length*100):0;
- document.getElementById('porcentaje').textContent=porcentaje+'%';
- document.getElementById('relleno').style.width=porcentaje+'%';
-
- const peso=parseFloat(document.getElementById('peso').value);
- const altura=parseFloat(document.getElementById('altura').value);
- const edad=parseFloat(document.getElementById('edad').value)||25;
- const plan=planesComida[document.getElementById('objetivo').value];
- document.getElementById('menu').innerHTML=plan.comidas.map(c=>'<div class="comida"><b>'+c[0]+':</b> '+c[1]+'</div>').join('');
- document.getElementById('consejo').textContent=plan.consejo;
- if(peso>0&&altura>0){
-   const metaCal=Math.round(10*peso+6.25*altura-5*edad+5)+plan.ajuste;
-   const llevo=parseFloat(document.getElementById('calorias').value)||0;
-   document.getElementById('resumenNutricion').innerHTML='<b>'+plan.titulo+'</b> · IMC '+(peso/Math.pow(altura/100,2)).toFixed(1)+
-   '<br>🎯 Meta: unas <b>'+metaCal+' calorías</b> y <b>'+Math.round(peso*plan.proteina)+' g de proteína</b> al día.'+
-   (llevo>0?'<br>Te quedan unas <b>'+(metaCal-llevo)+' calorías</b> hoy.':'');
- }else{
-   document.getElementById('resumenNutricion').innerHTML='<b>'+plan.titulo+'</b><br>Completa peso y altura para calcular tus calorías.';
- }
-}
-function cambiarUsuario(){localStorage.removeItem('fitsmart_usuario_actual');location.reload();}
-function borrarProgreso(){if(confirm('¿Borrar tu plan y progreso?')){localStorage.removeItem(clave());location.reload();}}
-document.addEventListener('input',guardar);
-document.addEventListener('change',guardar);
-if(usuario)mostrarApp();
-</script>
-</body>
-</html>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b0f0c;color:#fff}
+.topbar{position:sticky;top:0;background:#0b0f0c;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 5%;border-bottom:1px solid #263329;z-index:10}
+.brand{color:#fff;font-size:28px;font-weight:900;text-decoration:none}
+.brand span,h1 span,h2 span{color:#39ff6a}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav-btn{background:transparent;color:#ddd;border:0;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer}
+.nav-btn.active{background:#39ff6a;color:#071109}
+main{width:min(1150px,92%);margin:auto;padding:42px 0 70px}
+.page{display:none}.page.active{display:block}
+.hero{padding:65px 7%;border-radius:28px;background:linear-gradient(135deg,#132016,#0e2b16 55%,#39ff6a);margin-bottom:24px}
+.eyebrow{color:#39ff6a;font-weight:900;letter-spacing:3px;font-size:13px;margin-bottom:15px}
+h1{font-size:clamp(42px,8vw,80px);line-height:.95;margin-bottom:20px}
+h2{font-size:clamp(28px,5vw,44px);margin-bottom:12px}
+p{color:#d4ddd6;line-height:1.6;font-size:18px}
+.primary-btn,.secondary-btn{border:0;border-radius:999px;padding:15px 24px;font-weight:900;cursor:pointer}
+.primary-btn{background:#39ff6a;color:#071109}
+.secondary-btn{background:#1c2820;color:#fff;border:1px solid #39ff6a}
+.dashboard{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px}
+.stat-card,.welcome-card,.panel,.result,.timer-panel,.session,.exercise-card{background:#141c16;border:1px solid #263329;border-radius:22px;padding:28px}
+.stat-card strong{display:block;color:#39ff6a;font-size:46px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label{display:block;font-weight:800;margin-bottom:8px}
+select{width:100%;padding:15px;border-radius:14px;background:#0b0f0c;color:#fff;border:1px solid #35463a;font-size:16px}
+form .primary-btn{grid-column:1/-1}
+.session{margin-top:22px}.session h3{color:#39ff6a;font-size:28px}
+.workout-exercise{display:flex;gap:20px;align-items:center;padding:18px 0;border-top:1px solid #263329}
+.workout-exercise img{width:130px;height:95px;object-fit:cover;border-radius:16px}
+.workout-exercise div:nth-child(2){flex:1}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;ga
