@@ -1,39 +1,107 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FITSMART 2.0</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITSMART 2.0</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <header class="topbar">
+    <div class="brand">FIT<span>SMART</span><small> 2.0</small></div>
+    <div class="status"><i></i> FITNESS PLATFORM</div>
+  </header>
 
-    <header>
-        <h1>FITSMART 2.0</h1>
-        <p>Smart Fitness Optimization Platform</p>
-    </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SMART FITNESS OPTIMIZATION</p>
+        <h1>ENTRENA MEJOR.<br><span>EVOLUCIONA MÁS.</span></h1>
+        <p class="subtitle">Tu entrenamiento, optimizado según tus objetivos.</p>
+      </div>
+      <div class="hero-mark">FS<span>02</span></div>
+    </section>
 
-    <main>
-        <section id="dashboard">
-            <h2>Panel de entrenamiento</h2>
-            <p>Bienvenido a tu plataforma inteligente de fitness.</p>
-        </section>
+    <section class="stats">
+      <article class="stat">
+        <small>PLATAFORMA</small>
+        <strong>2.0</strong>
+        <span>Versión actual</span>
+      </article>
+      <article class="stat">
+        <small>OPTIMIZACIÓN</small>
+        <strong>AI*</strong>
+        <span>Modelo en desarrollo</span>
+      </article>
+      <article class="stat">
+        <small>EJERCICIOS</small>
+        <strong>07</strong>
+        <span>En catálogo inicial</span>
+      </article>
+    </section>
 
-        <section id="profile">
-            <h2>Perfil del usuario</h2>
-            <div id="profile-data">
-                Cargando perfil...
-            </div>
-        </section>
+    <section class="workspace">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PERSONAL TRAINING</p>
+          <h2>Construye tu rutina</h2>
+        </div>
+        <span class="tag">WORKOUT ENGINE</span>
+      </div>
 
-        <section id="training">
-            <h2>Planificación de entrenamiento</h2>
-            <div id="training-plan">
-                Tu plan aparecerá aquí.
-            </div>
-        </section>
-    </main>
+      <form id="workout-form">
+        <label>OBJETIVO
+          <select id="goal">
+            <option value="fitness">Mejorar condición física</option>
+            <option value="muscle_gain">Ganar masa muscular</option>
+            <option value="weight_loss">Perder peso</option>
+          </select>
+        </label>
 
-    <script src="js/app.js"></script>
+        <label>NIVEL
+          <select id="level">
+            <option value="beginner">Principiante</option>
+            <option value="intermediate">Intermedio</option>
+            <option value="advanced">Avanzado</option>
+          </select>
+        </label>
+
+        <label>EQUIPAMIENTO
+          <select id="equipment">
+            <option value="none">Sin equipamiento</option>
+            <option value="dumbbells">Mancuernas</option>
+            <option value="all">Todo el equipamiento</option>
+          </select>
+        </label>
+
+        <label>SESIONES POR SEMANA
+          <select id="sessions">
+            <option value="3">3 sesiones</option>
+            <option value="4">4 sesiones</option>
+            <option value="5">5 sesiones</option>
+            <option value="6">6 sesiones</option>
+          </select>
+        </label>
+
+        <button type="submit">GENERAR MI ENTRENAMIENTO →</button>
+      </form>
+
+      <div id="result" class="result">
+        <div class="empty">
+          <div class="empty-icon">✳</div>
+          <h3>Tu próxima evolución empieza aquí</h3>
+          <p>Selecciona tus objetivos y genera un plan personalizado.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>FITSMART 2.0</span>
+      <span>SMART FITNESS OPTIMIZATION PLATFORM · 2026</span>
+    </footer>
+  </main>
+
+  <script src="js/app.js"></script>
 </body>
 </html>
