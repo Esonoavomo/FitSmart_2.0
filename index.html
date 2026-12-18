@@ -24,20 +24,23 @@ button.secundario{background:#334155}
 .grande{font-size:30px;font-weight:bold}
 .oculto{display:none}
 #guardado{color:#86efac;text-align:center;min-height:20px}
+.comida{background:#0f172a;border-left:5px solid #22c55e;border-radius:12px;padding:13px;margin:10px 0}
+.comida b{color:#86efac}
+.consejo{background:#164e63;border-radius:12px;padding:13px;margin-top:12px}
 </style>
 </head>
 <body>
 
 <header>
 <h1>💪 FitSmart 2.0</h1>
-<p>Tu progreso, guardado automáticamente</p>
+<p>Entrenamiento y alimentación según tu objetivo</p>
 </header>
 
 <main>
 
 <section id="login" class="card">
 <h2>Entrar</h2>
-<p>Escribe tu nombre. Si ya entraste antes en este dispositivo, recuperaremos tu progreso.</p>
+<p>Escribe tu nombre. Si ya entraste antes, recuperaremos tu progreso y tu plan de comida.</p>
 <label>Nombre de usuario</label>
 <input id="nombre" placeholder="Ejemplo: Alex">
 <button onclick="entrar()">Entrar a FitSmart</button>
@@ -58,17 +61,25 @@ button.secundario{background:#334155}
 <div><label>Peso actual (kg)</label><input id="peso" type="number" step="0.1" placeholder="70"></div>
 <div><label>Altura (cm)</label><input id="altura" type="number" placeholder="175"></div>
 <div><label>Edad</label><input id="edad" type="number" placeholder="25"></div>
-<div><label>Objetivo</label>
+<div><label>Mi objetivo</label>
 <select id="objetivo">
-<option>Perder grasa</option>
-<option>Ganar músculo</option>
-<option>Mantenerme</option>
-<option>Mejorar resistencia</option>
+<option value="perder">Perder grasa</option>
+<option value="musculo">Ganar músculo</option>
+<option value="mantener">Mantenerme</option>
+<option value="resistencia">Mejorar resistencia</option>
 </select></div>
-<div><label>Calorías de hoy</label><input id="calorias" type="number" placeholder="1800"></div>
-<div><label>Vasos de agua hoy</label><input id="agua" type="number" placeholder="8"></div>
+<div><label>Calorías que llevo hoy</label><input id="calorias" type="number" placeholder="1200"></div>
+<div><label>Vasos de agua hoy</label><input id="agua" type="number" placeholder="5"></div>
 </div>
 <p id="imc"></p>
+</div>
+
+<div class="card">
+<h2>🥗 Mi ayuda alimentaria personalizada</h2>
+<p id="resumenNutricion">Completa tu peso y tu objetivo para ver tu plan.</p>
+<div id="menu"></div>
+<div class="consejo" id="consejo"></div>
+<p style="color:#94a3b8;font-size:13px">Orientación general para crear hábitos. No sustituye el consejo de un médico o nutricionista.</p>
 </div>
 
 <div class="card">
@@ -94,6 +105,53 @@ button.secundario{background:#334155}
 <script>
 let usuario = localStorage.getItem('fitsmart_usuario_actual') || '';
 const campos = ['peso','altura','edad','objetivo','calorias','agua','notas','ej1','ej2','ej3','ej4','ej5'];
+
+const planes = {
+  perder: {
+    ajuste: -400, proteina: 1.8,
+    titulo: 'Plan para perder grasa',
+    comidas: [
+      ['Desayuno','Yogur griego natural + fruta + 1 cucharada de avena'],
+      ['Comida','Pollo o pescado a la plancha + ensalada grande + patata pequeña'],
+      ['Merienda','1 fruta o un puñado pequeño de frutos secos'],
+      ['Cena','Tortilla de 2 huevos + verduras salteadas']
+    ],
+    consejo: '💡 Consejo: llena medio plato de verduras, bebe agua antes de comer y evita refrescos y fritos. Perder grasa es comer un poco menos, no pasar hambre.'
+  },
+  musculo: {
+    ajuste: 300, proteina: 2.0,
+    titulo: 'Plan para ganar músculo',
+    comidas: [
+      ['Desayuno','Huevos revueltos + tostada integral + vaso de leche'],
+      ['Comida','Arroz + pollo o ternera + verduras + aceite de oliva'],
+      ['Merienda','Batido de leche, plátano y crema de cacahuete'],
+      ['Cena','Pasta o patatas + salmón, atún o lentejas + ensalada']
+    ],
+    consejo: '💡 Consejo: necesitas proteína en cada comida y dormir bien. El músculo crece entrenando, comiendo suficiente y descansando.'
+  },
+  mantener: {
+    ajuste: 0, proteina: 1.6,
+    titulo: 'Plan para mantenerte',
+    comidas: [
+      ['Desayuno','Tostada integral con tomate y huevo + fruta'],
+      ['Comida','Legumbres o carne/pescado + arroz o patata + ensalada'],
+      ['Merienda','Yogur natural o fruta'],
+      ['Cena','Pescado o pollo + verduras + pan integral pequeño']
+    ],
+    consejo: '💡 Consejo: plato equilibrado, mitad verduras, un cuarto proteína y un cuarto hidratos. Mantén el hábito, no busques perfección.'
+  },
+  resistencia: {
+    ajuste: 200, proteina: 1.6,
+    titulo: 'Plan para mejorar resistencia',
+    comidas: [
+      ['Desayuno','Avena con leche, plátano y miel'],
+      ['Comida','Pasta o arroz + pollo + verduras'],
+      ['Antes de entrenar','Plátano o tostada con mermelada 1 hora antes'],
+      ['Cena','Patatas o arroz + huevos o pescado + ensalada']
+    ],
+    consejo: '💡 Consejo: los hidratos son tu gasolina. Come bien antes de entrenar, hidrátate durante y recupera con proteína después.'
+  }
+};
 
 function clave(){ return 'fitsmart_progreso_' + usuario; }
 
@@ -147,11 +205,41 @@ function actualizar(){
   document.getElementById('relleno').style.width = porcentaje + '%';
 
   const peso = parseFloat(document.getElementById('peso').value);
-  const altura = parseFloat(document.getElementById('altura').value) / 100;
-  if(peso > 0 && altura > 0){
-    document.getElementById('imc').textContent = 'Tu IMC es ' + (peso/(altura*altura)).toFixed(1);
+  const alturaCm = parseFloat(document.getElementById('altura').value);
+  const edad = parseFloat(document.getElementById('edad').value) || 25;
+  const objetivo = document.getElementById('objetivo').value;
+  const plan = planes[objetivo];
+
+  if(peso > 0 && alturaCm > 0){
+    const imc = peso / Math.pow(alturaCm/100, 2);
+    document.getElementById('imc').textContent = 'Tu IMC es ' + imc.toFixed(1);
   }else{
     document.getElementById('imc').textContent = '';
+  }
+
+  let html = '';
+  plan.comidas.forEach(c=>{
+    html += '<div class="comida"><b>' + c[0] + ':</b> ' + c[1] + '</div>';
+  });
+  document.getElementById('menu').innerHTML = html;
+  document.getElementById('consejo').textContent = plan.consejo;
+
+  if(peso > 0 && alturaCm > 0){
+    const gasto = Math.round(10*peso + 6.25*alturaCm - 5*edad + 5);
+    const caloriasMeta = gasto + plan.ajuste;
+    const proteinaMeta = Math.round(peso * plan.proteina);
+    const llevo = parseFloat(document.getElementById('calorias').value) || 0;
+    const quedan = caloriasMeta - llevo;
+    document.getElementById('resumenNutricion').innerHTML =
+      '<b>' + plan.titulo + '</b><br>' +
+      '🎯 Tu meta: unas <b>' + caloriasMeta + ' calorías</b> y <b>' + proteinaMeta + ' g de proteína</b> al día.<br>' +
+      (llevo > 0 ? (quedan >= 0
+        ? 'Te quedan unas <b>' + quedan + ' calorías</b> para hoy.'
+        : 'Ya pasaste tu meta por <b>' + Math.abs(quedan) + ' calorías</b>. Mañana lo ajustamos, sin culpa.')
+      : 'Escribe las calorías que llevas hoy y te digo cuánto te queda.');
+  }else{
+    document.getElementById('resumenNutricion').innerHTML =
+      '<b>' + plan.titulo + '</b><br>Completa tu peso y altura arriba y te calculo calorías y proteína exactas para ti.';
   }
 }
 
