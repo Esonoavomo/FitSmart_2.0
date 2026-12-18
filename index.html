@@ -1,13 +1,199 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FITSMART 2.0</title>
-    <meta http-equiv="refresh" content="0; url=frontend/index.html">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITSMART 2.0</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <p>Abriendo FITSMART 2.0...</p>
-    <a href="frontend/index.html">Entrar en FITSMART</a>
+
+<header class="topbar">
+  <div class="logo">FIT<span>SMART</span><small> 2.0</small></div>
+  <nav>
+    <button class="nav-btn active" data-page="home">INICIO</button>
+    <button class="nav-btn" data-page="plan">MI PLAN</button>
+    <button class="nav-btn" data-page="guide">GUÍA</button>
+    <button class="nav-btn" data-page="timer">TEMPORIZADOR</button>
+  </nav>
+</header>
+
+<main>
+
+  <section id="home" class="page active">
+    <div class="hero">
+      <p class="eyebrow">TU ENTRENAMIENTO INTELIGENTE</p>
+      <h1>ENTRENA MEJOR.<br>EVOLUCIONA MÁS.</h1>
+      <p>Organiza tus entrenamientos, aprende los ejercicios y controla tu tiempo.</p>
+      <button class="primary-btn" data-go="plan">CREAR MI ENTRENAMIENTO</button>
+    </div>
+
+    <div class="dashboard">
+      <div class="stat-card">
+        <strong>07</strong>
+        <span>Ejercicios disponibles</span>
+      </div>
+      <div class="stat-card">
+        <strong>04</strong>
+        <span>Secciones principales</span>
+      </div>
+      <div class="stat-card">
+        <strong>100%</strong>
+        <span>Entrenamiento personalizable</span>
+      </div>
+    </div>
+
+    <div class="welcome-card">
+      <h2>BIENVENIDO A FITSMART</h2>
+      <p>Una plataforma que organiza rutinas según tus objetivos, nivel y equipamiento.</p>
+    </div>
+  </section>
+
+  <section id="plan" class="page">
+    <div class="section-heading">
+      <p class="eyebrow">PLANIFICACIÓN PERSONALIZADA</p>
+      <h1>MI ENTRENAMIENTO</h1>
+      <p>Configura tus preferencias para generar una rutina.</p>
+    </div>
+
+    <div class="panel">
+      <form id="workout-form">
+        <div>
+          <label for="goal">Objetivo</label>
+          <select id="goal">
+            <option value="fitness">Mejorar mi condición física</option>
+            <option value="muscle_gain">Ganar músculo</option>
+            <option value="weight_loss">Perder peso</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="level">Nivel</label>
+          <select id="level">
+            <option value="beginner">Principiante</option>
+            <option value="intermediate">Intermedio</option>
+            <option value="advanced">Avanzado</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="equipment">Equipamiento</label>
+          <select id="equipment">
+            <option value="none">Sin equipamiento</option>
+            <option value="dumbbells">Mancuernas</option>
+            <option value="all">Todo el equipamiento</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="sessions">Sesiones semanales</label>
+          <select id="sessions">
+            <option value="3">3 días</option>
+            <option value="4">4 días</option>
+            <option value="5">5 días</option>
+            <option value="6">6 días</option>
+          </select>
+        </div>
+
+        <button type="submit" class="primary-btn">GENERAR ENTRENAMIENTO</button>
+      </form>
+    </div>
+
+    <div id="result" class="result">
+      <p>Tu rutina aparecerá aquí después de generar el entrenamiento.</p>
+    </div>
+  </section>
+
+  <section id="guide" class="page">
+    <div class="section-heading">
+      <p class="eyebrow">APRENDE A ENTRENAR</p>
+      <h1>GUÍA DE EJERCICIOS</h1>
+      <p>Consulta cómo realizar correctamente cada ejercicio.</p>
+    </div>
+
+    <div class="guide-grid">
+      <article class="guide-card">
+        <span class="number">01</span>
+        <h2>FLEXIONES</h2>
+        <p><b>Músculos:</b> Pecho y brazos.</p>
+        <ol>
+          <li>Coloca las manos en el suelo.</li>
+          <li>Mantén el cuerpo recto.</li>
+          <li>Flexiona los codos y baja el pecho.</li>
+          <li>Empuja para volver a la posición inicial.</li>
+        </ol>
+        <button class="secondary-btn" data-timer="30">TEMPORIZAR 30 S</button>
+      </article>
+
+      <article class="guide-card">
+        <span class="number">02</span>
+        <h2>SENTADILLAS</h2>
+        <p><b>Músculos:</b> Piernas y glúteos.</p>
+        <ol>
+          <li>Separa los pies al ancho de los hombros.</li>
+          <li>Flexiona las rodillas y lleva la cadera atrás.</li>
+          <li>Mantén la espalda estable.</li>
+          <li>Regresa a la posición inicial.</li>
+        </ol>
+        <button class="secondary-btn" data-timer="30">TEMPORIZAR 30 S</button>
+      </article>
+
+      <article class="guide-card">
+        <span class="number">03</span>
+        <h2>PLANCHA</h2>
+        <p><b>Músculos:</b> Abdomen y zona central.</p>
+        <ol>
+          <li>Apoya los antebrazos en el suelo.</li>
+          <li>Extiende las piernas.</li>
+          <li>Mantén el cuerpo alineado.</li>
+          <li>Contrae el abdomen y respira.</li>
+        </ol>
+        <button class="secondary-btn" data-timer="30">TEMPORIZAR 30 S</button>
+      </article>
+
+      <article class="guide-card">
+        <span class="number">04</span>
+        <h2>ZANCADAS</h2>
+        <p><b>Músculos:</b> Piernas y glúteos.</p>
+        <ol>
+          <li>Colócate de pie.</li>
+          <li>Da un paso hacia delante.</li>
+          <li>Flexiona ambas rodillas con control.</li>
+          <li>Regresa y cambia de pierna.</li>
+        </ol>
+        <button class="secondary-btn" data-timer="30">TEMPORIZAR 30 S</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="timer" class="page">
+    <div class="section-heading">
+      <p class="eyebrow">CONTROL DEL ENTRENAMIENTO</p>
+      <h1>TEMPORIZADOR</h1>
+      <p>Controla el tiempo de tus ejercicios y descansos.</p>
+    </div>
+
+    <div class="timer-panel">
+      <label for="timer-input">Duración en segundos</label>
+      <input id="timer-input" type="number" min="1" max="3600" value="30">
+
+      <div id="timer-display" class="timer-display">00:30</div>
+      <p id="timer-status">LISTO PARA ENTRENAR</p>
+
+      <div class="timer-controls">
+        <button id="start-timer" class="primary-btn">INICIAR</button>
+        <button id="pause-timer" class="secondary-btn">PAUSAR</button>
+        <button id="reset-timer" class="secondary-btn">REINICIAR</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  FITSMART 2.0 · SMART WORKOUT PLATFORM
+</footer>
+
+<script src="js/app.js"></script>
 </body>
 </html>
