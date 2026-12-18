@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FITSMART 2.0</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#0b0f0c;color:#fff}
@@ -14,7 +16,8 @@ nav{display:flex;gap:8px;flex-wrap:wrap}
 .nav-btn{background:transparent;color:#ddd;border:0;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer}
 .nav-btn.active{background:#39ff6a;color:#071109}
 main{width:min(1150px,92%);margin:auto;padding:42px 0 70px}
-.page{display:none}.page.active{display:block}
+.page{display:none}
+.page.active{display:block}
 .hero{padding:65px 7%;border-radius:28px;background:linear-gradient(135deg,#132016,#0e2b16 55%,#39ff6a);margin-bottom:24px}
 .eyebrow{color:#39ff6a;font-weight:900;letter-spacing:3px;font-size:13px;margin-bottom:15px}
 h1{font-size:clamp(42px,8vw,80px);line-height:.95;margin-bottom:20px}
@@ -30,10 +33,13 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 label{display:block;font-weight:800;margin-bottom:8px}
 select{width:100%;padding:15px;border-radius:14px;background:#0b0f0c;color:#fff;border:1px solid #35463a;font-size:16px}
 form .primary-btn{grid-column:1/-1}
-.session{margin-top:22px}.session h3{color:#39ff6a;font-size:28px}
+.session{margin-top:22px}
+.session h3{color:#39ff6a;font-size:25px;margin-bottom:8px}
+.session p{margin-bottom:12px}
 .workout-exercise{display:flex;gap:20px;align-items:center;padding:18px 0;border-top:1px solid #263329}
 .workout-exercise img{width:130px;height:95px;object-fit:cover;border-radius:16px}
 .workout-exercise div:nth-child(2){flex:1}
+.rest-day{border-left:4px solid #39ff6a}
 .guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .exercise-card{padding:0;overflow:hidden}
 .exercise-card img{width:100%;height:240px;object-fit:cover;display:block}
@@ -52,9 +58,15 @@ form .primary-btn{grid-column:1/-1}
 .timer-stats strong{display:block;color:#39ff6a;font-size:28px}
 .timer-controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 footer{text-align:center;padding:28px;color:#93a398;border-top:1px solid #263329;font-weight:700}
-@media(max-width:760px){.topbar{flex-direction:column;align-items:flex-start}.dashboard,.guide-grid,form{grid-template-columns:1fr}.workout-exercise{flex-direction:column;align-items:flex-start}.workout-exercise img{width:100%;height:190px}}
+@media(max-width:760px){
+.topbar{flex-direction:column;align-items:flex-start}
+.dashboard,.guide-grid,form{grid-template-columns:1fr}
+.workout-exercise{flex-direction:column;align-items:flex-start}
+.workout-exercise img{width:100%;height:190px}
+}
 </style>
 </head>
+
 <body>
 
 <header class="topbar">
@@ -68,19 +80,22 @@ footer{text-align:center;padding:28px;color:#93a398;border-top:1px solid #263329
 </header>
 
 <main>
+
 <section id="home" class="page active">
 <div class="hero">
 <p class="eyebrow">TU ENTRENAMIENTO INTELIGENTE</p>
 <h1>ENTRENA MEJOR.<br>EVOLUCIONA MÁS.</h1>
-<p>Organiza tus entrenamientos, aprende los ejercicios y controla tu tiempo.</p>
+<p>Organiza tus entrenamientos por días, aprende los ejercicios y controla tu tiempo.</p>
 <br>
 <button class="primary-btn" data-go="plan">CREAR MI ENTRENAMIENTO</button>
 </div>
+
 <div class="dashboard">
 <div class="stat-card"><strong>07</strong><span>Ejercicios disponibles</span></div>
-<div class="stat-card"><strong>04</strong><span>Secciones principales</span></div>
+<div class="stat-card"><strong>07</strong><span>Días planificados</span></div>
 <div class="stat-card"><strong>100%</strong><span>Entrenamiento personalizable</span></div>
 </div>
+
 <div class="welcome-card">
 <h2>BIENVENIDO A FITSMART</h2>
 <p>Una plataforma que organiza rutinas según tus objetivos, nivel y equipamiento.</p>
@@ -90,40 +105,57 @@ footer{text-align:center;padding:28px;color:#93a398;border-top:1px solid #263329
 <section id="plan" class="page">
 <p class="eyebrow">PLANIFICACIÓN PERSONALIZADA</p>
 <h1>MI <span>ENTRENAMIENTO</span></h1>
-<p>Configura tus preferencias para generar una rutina.</p>
+<p>Elige tus preferencias y crea tu calendario semanal.</p>
 <br>
+
 <div class="panel">
 <form id="workout-form">
-<div><label>Objetivo</label>
+
+<div>
+<label for="goal">Objetivo</label>
 <select id="goal">
 <option value="fitness">Mejorar mi condición física</option>
 <option value="muscle_gain">Ganar músculo</option>
 <option value="weight_loss">Perder peso</option>
-</select></div>
-<div><label>Nivel</label>
+</select>
+</div>
+
+<div>
+<label for="level">Nivel</label>
 <select id="level">
 <option value="beginner">Principiante</option>
 <option value="intermediate">Intermedio</option>
 <option value="advanced">Avanzado</option>
-</select></div>
-<div><label>Equipamiento</label>
+</select>
+</div>
+
+<div>
+<label for="equipment">Equipamiento</label>
 <select id="equipment">
 <option value="none">Sin equipamiento</option>
 <option value="dumbbells">Mancuernas</option>
 <option value="all">Todo el equipamiento</option>
-</select></div>
-<div><label>Sesiones semanales</label>
+</select>
+</div>
+
+<div>
+<label for="sessions">Días de entrenamiento por semana</label>
 <select id="sessions">
 <option value="3">3 días</option>
 <option value="4">4 días</option>
 <option value="5">5 días</option>
 <option value="6">6 días</option>
-</select></div>
-<button type="submit" class="primary-btn">GENERAR ENTRENAMIENTO</button>
+</select>
+</div>
+
+<button type="submit" class="primary-btn">GENERAR PLAN SEMANAL</button>
 </form>
 </div>
+
 <br>
-<div id="result" class="result"><p>Tu rutina aparecerá aquí después de generar el entrenamiento.</p></div>
+<div id="result" class="result">
+<p>Tu calendario semanal aparecerá aquí después de generar el entrenamiento.</p>
+</div>
 </section>
 
 <section id="guide" class="page">
@@ -138,6 +170,7 @@ footer{text-align:center;padding:28px;color:#93a398;border-top:1px solid #263329
 <p class="eyebrow">CONTROL DEL ENTRENAMIENTO</p>
 <h1><span>TEMPORIZADOR</span></h1>
 <br>
+
 <div class="timer-panel">
 <img id="timer-image" src="https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=900" alt="Ejercicio">
 <h2 id="timer-exercise">SELECCIONA UN EJERCICIO</h2>
@@ -145,11 +178,13 @@ footer{text-align:center;padding:28px;color:#93a398;border-top:1px solid #263329
 <div id="timer-display" class="timer-display">00:03</div>
 <p id="timer-detail">Selecciona un ejercicio para comenzar.</p>
 <div class="progress-bar"><div id="timer-progress"></div></div>
+
 <div class="timer-stats">
 <div><strong id="set-count">0/3</strong><span>Series</span></div>
 <div><strong id="rep-count">0</strong><span>Repeticiones</span></div>
 <div><strong id="rest-count">45s</strong><span>Descanso</span></div>
 </div>
+
 <div class="timer-controls">
 <button id="start-timer" class="primary-btn">INICIAR</button>
 <button id="pause-timer" class="secondary-btn">PAUSAR</button>
@@ -157,76 +192,257 @@ footer{text-align:center;padding:28px;color:#93a398;border-top:1px solid #263329
 </div>
 </div>
 </section>
+
 </main>
 
 <footer>FITSMART 2.0 · SMART WORKOUT PLATFORM</footer>
 
 <script>
 "use strict";
-const pages=document.querySelectorAll(".page");
-const navButtons=document.querySelectorAll(".nav-btn");
-function showPage(id){
-pages.forEach(p=>p.classList.toggle("active",p.id===id));
-navButtons.forEach(b=>b.classList.toggle("active",b.dataset.page===id));
-window.scrollTo({top:0,behavior:"smooth"});
-}
-navButtons.forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
-document.querySelector(".brand").addEventListener("click",e=>{e.preventDefault();showPage("home");});
 
-const exercises=[
-{id:"pushups",name:"Flexiones",muscle:"Pecho, hombros y tríceps",type:"strength",level:"beginner",equipment:"none",reps:12,sets:3,rest:45,duration:30,image:"https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=900",steps:["Coloca las manos en el suelo.","Mantén el cuerpo alineado.","Baja el pecho flexionando los codos.","Empuja para volver a subir."]},
-{id:"squats",name:"Sentadillas",muscle:"Piernas y glúteos",type:"strength",level:"beginner",equipment:"none",reps:15,sets:3,rest:45,duration:30,image:"https://images.unsplash.com/photo-1566241142559-40e1dab266c6?w=900",steps:["Separa los pies.","Lleva la cadera hacia atrás.","Flexiona las rodillas.","Empuja el suelo para subir."]},
-{id:"plank",name:"Plancha",muscle:"Abdomen y zona central",type:"core",level:"beginner",equipment:"none",reps:1,sets:3,rest:45,duration:30,image:"https://images.unsplash.com/photo-1566241142559-40e1dab266c6?w=900",steps:["Apoya los antebrazos.","Extiende las piernas.","Mantén el cuerpo alineado.","Contrae el abdomen."]},
-{id:"lunges",name:"Zancadas",muscle:"Piernas y glúteos",type:"strength",level:"intermediate",equipment:"none",reps:10,sets:3,rest:45,duration:30,image:"https://images.unsplash.com/photo-1434596922112-19c563067271?w=900",steps:["Colócate de pie.","Da un paso adelante.","Flexiona ambas rodillas.","Regresa y cambia de pierna."]},
-{id:"rowing",name:"Remo con mancuernas",muscle:"Espalda y brazos",type:"strength",level:"intermediate",equipment:"dumbbells",reps:12,sets:3,rest:60,duration:30,image:"https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=900",steps:["Inclina el tronco.","Extiende los brazos.","Lleva los codos hacia atrás.","Baja lentamente."]},
-{id:"jumping",name:"Jumping Jacks",muscle:"Cuerpo completo",type:"cardio",level:"beginner",equipment:"none",reps:20,sets:3,rest:45,duration:30,image:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=900",steps:["Pies juntos.","Salta separando los pies.","Eleva los brazos.","Vuelve al inicio."]},
-{id:"burpees",name:"Burpees",muscle:"Cuerpo completo",type:"cardio",level:"advanced",equipment:"none",reps:8,sets:3,rest:60,duration:30,image:"https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=900",steps:["Comienza de pie.","Apoya las manos.","Lleva los pies atrás y vuelve.","Levántate con un salto."]}
+/* NAVEGACIÓN */
+const pages = document.querySelectorAll(".page");
+const navButtons = document.querySelectorAll(".nav-btn");
+
+function showPage(id){
+  pages.forEach(page => page.classList.toggle("active",page.id===id));
+  navButtons.forEach(button => button.classList.toggle("active",button.dataset.page===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+navButtons.forEach(button => {
+  button.addEventListener("click",()=>showPage(button.dataset.page));
+});
+
+document.querySelectorAll("[data-go]").forEach(button => {
+  button.addEventListener("click",()=>showPage(button.dataset.go));
+});
+
+document.querySelector(".brand").addEventListener("click",event=>{
+  event.preventDefault();
+  showPage("home");
+});
+
+/* CATÁLOGO DE EJERCICIOS */
+const exercises = [
+{
+id:"pushups",name:"Flexiones",muscle:"Pecho, hombros y tríceps",
+group:"upper",type:"strength",level:"beginner",equipment:"none",
+reps:12,sets:3,rest:45,duration:30,
+image:"https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=900",
+steps:["Coloca las manos en el suelo.","Mantén el cuerpo alineado.","Baja el pecho flexionando los codos.","Empuja para volver a subir."]
+},
+{
+id:"squats",name:"Sentadillas",muscle:"Piernas y glúteos",
+group:"legs",type:"strength",level:"beginner",equipment:"none",
+reps:15,sets:3,rest:45,duration:30,
+image:"https://images.unsplash.com/photo-1566241142559-40e1dab266c6?w=900",
+steps:["Separa los pies.","Lleva la cadera hacia atrás.","Flexiona las rodillas.","Empuja el suelo para subir."]
+},
+{
+id:"plank",name:"Plancha",muscle:"Abdomen y zona central",
+group:"core",type:"core",level:"beginner",equipment:"none",
+reps:1,sets:3,rest:45,duration:30,
+image:"https://images.unsplash.com/photo-1566241142559-40e1dab266c6?w=900",
+steps:["Apoya los antebrazos.","Extiende las piernas.","Mantén el cuerpo alineado.","Contrae el abdomen."]
+},
+{
+id:"lunges",name:"Zancadas",muscle:"Piernas y glúteos",
+group:"legs",type:"strength",level:"intermediate",equipment:"none",
+reps:10,sets:3,rest:45,duration:30,
+image:"https://images.unsplash.com/photo-1434596922112-19c563067271?w=900",
+steps:["Colócate de pie.","Da un paso adelante.","Flexiona ambas rodillas.","Regresa y cambia de pierna."]
+},
+{
+id:"rowing",name:"Remo con mancuernas",muscle:"Espalda y brazos",
+group:"back",type:"strength",level:"intermediate",equipment:"dumbbells",
+reps:12,sets:3,rest:60,duration:30,
+image:"https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=900",
+steps:["Inclina el tronco.","Extiende los brazos.","Lleva los codos hacia atrás.","Baja lentamente."]
+},
+{
+id:"jumping",name:"Jumping Jacks",muscle:"Cuerpo completo",
+group:"cardio",type:"cardio",level:"beginner",equipment:"none",
+reps:20,sets:3,rest:45,duration:30,
+image:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=900",
+steps:["Pies juntos.","Salta separando los pies.","Eleva los brazos.","Vuelve al inicio."]
+},
+{
+id:"burpees",name:"Burpees",muscle:"Cuerpo completo",
+group:"cardio",type:"cardio",level:"advanced",equipment:"none",
+reps:8,sets:3,rest:60,duration:30,
+image:"https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=900",
+steps:["Comienza de pie.","Apoya las manos.","Lleva los pies atrás y vuelve.","Levántate con un salto."]
+}
 ];
 
+/* PUNTUACIÓN SEGÚN OBJETIVO Y NIVEL */
 function scoreExercise(ex,goal,level){
-let score=1;
-if(ex.level===level)score+=3;
-if(goal==="muscle_gain"&&ex.type==="strength")score+=5;
-if(goal==="weight_loss"&&ex.type==="cardio")score+=5;
-if(goal==="fitness")score+=2;
-return score;
+  let score=1;
+  if(ex.level===level) score+=3;
+  if(goal==="muscle_gain" && ex.type==="strength") score+=5;
+  if(goal==="weight_loss" && ex.type==="cardio") score+=5;
+  if(goal==="fitness") score+=2;
+  return score;
 }
 
-document.getElementById("workout-form").addEventListener("submit",e=>{
-e.preventDefault();
-const goal=document.getElementById("goal").value;
-const level=document.getElementById("level").value;
-const equipment=document.getElementById("equipment").value;
-const sessions=Number(document.getElementById("sessions").value);
-const ranked=exercises
-.filter(ex=>equipment==="all"||ex.equipment==="none"||ex.equipment===equipment)
-.map(ex=>({...ex,score:scoreExercise(ex,goal,level)}))
-.sort((a,b)=>b.score-a.score);
-const goalNames={fitness:"Condición física",muscle_gain:"Ganar músculo",weight_loss:"Perder peso"};
-let html=`<p class="eyebrow">TU PLAN PERSONALIZADO</p><h2>RUTINA <span>GENERADA</span></h2><p>${goalNames[goal]} · ${sessions} sesiones semanales</p>`;
-for(let i=0;i<sessions;i++){
-const daily=ranked.filter((ex,index)=>index%sessions===i);
-html+=`<article class="session"><h3>SESIÓN ${i+1}</h3><p>${daily.length} ejercicios</p>`;
-daily.forEach(ex=>{
-html+=`<div class="workout-exercise"><img src="${ex.image}" alt="${ex.name}"><div><h4>${ex.name}</h4><p>${ex.muscle}</p><p>${ex.sets} series · ${ex.reps} repeticiones · ${ex.rest} s descanso</p></div><button class="primary-btn start-exercise" data-exercise="${ex.id}">COMENZAR</button></div>`;
-});
-html+=`</article>`;
+/* DISTRIBUCIÓN SEMANAL */
+const schedules = {
+  3:["Lunes","Miércoles","Viernes"],
+  4:["Lunes","Martes","Jueves","Sábado"],
+  5:["Lunes","Martes","Miércoles","Viernes","Sábado"],
+  6:["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"]
+};
+
+const weekDays = [
+  "Lunes","Martes","Miércoles","Jueves",
+  "Viernes","Sábado","Domingo"
+];
+
+const dayFocus = {
+  3:["Cuerpo completo","Cuerpo completo","Cuerpo completo"],
+  4:["Tren superior","Piernas y glúteos","Tren superior","Piernas y abdomen"],
+  5:["Pecho y tríceps","Espalda y brazos","Piernas y glúteos","Hombros y abdomen","Cardio y cuerpo completo"],
+  6:["Pecho y tríceps","Espalda y bíceps","Piernas","Hombros y abdomen","Tren superior","Cardio y piernas"]
+};
+
+function exercisesForDay(dayIndex,sessionCount,ranked){
+  let selected;
+
+  if(sessionCount===3){
+    selected=ranked;
+  }else if(sessionCount===4){
+    const groups=["upper","legs","back","core"];
+    selected=ranked.filter(ex=>{
+      if(groups[dayIndex]==="upper") return ex.group==="upper"||ex.group==="back";
+      if(groups[dayIndex]==="legs") return ex.group==="legs";
+      if(groups[dayIndex]==="back") return ex.group==="back"||ex.group==="upper";
+      return ex.group==="core"||ex.group==="legs";
+    });
+  }else if(sessionCount===5){
+    const groups=["upper","back","legs","core","cardio"];
+    selected=ranked.filter(ex=>{
+      if(groups[dayIndex]==="upper") return ex.group==="upper";
+      if(groups[dayIndex]==="back") return ex.group==="back";
+      if(groups[dayIndex]==="legs") return ex.group==="legs";
+      if(groups[dayIndex]==="core") return ex.group==="core";
+      return ex.group==="cardio";
+    });
+  }else{
+    const groups=["upper","back","legs","core","upper","cardio"];
+    selected=ranked.filter(ex=>{
+      if(groups[dayIndex]==="upper") return ex.group==="upper";
+      if(groups[dayIndex]==="back") return ex.group==="back";
+      if(groups[dayIndex]==="legs") return ex.group==="legs";
+      if(groups[dayIndex]==="core") return ex.group==="core";
+      return ex.group==="cardio";
+    });
+  }
+
+  return selected.length ? selected : ranked.slice(0,2);
 }
-document.getElementById("result").innerHTML=html;
+
+/* GENERAR PLAN */
+document.getElementById("workout-form").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  const goal=document.getElementById("goal").value;
+  const level=document.getElementById("level").value;
+  const equipment=document.getElementById("equipment").value;
+  const sessions=Number(document.getElementById("sessions").value);
+
+  const ranked=exercises
+    .filter(ex=>equipment==="all"||ex.equipment==="none"||ex.equipment===equipment)
+    .map(ex=>({...ex,score:scoreExercise(ex,goal,level)}))
+    .sort((a,b)=>b.score-a.score);
+
+  const trainingDays=schedules[sessions];
+  const focus=dayFocus[sessions];
+
+  const goalNames={
+    fitness:"Condición física",
+    muscle_gain:"Ganar músculo",
+    weight_loss:"Perder peso"
+  };
+
+  let html=`
+    <p class="eyebrow">TU PLAN SEMANAL PERSONALIZADO</p>
+    <h2>ENTRENAMIENTO <span>SEMANAL</span></h2>
+    <p>${goalNames[goal]} · ${sessions} días de entrenamiento</p>
+  `;
+
+  weekDays.forEach(day=>{
+    const dayIndex=trainingDays.indexOf(day);
+
+    if(dayIndex===-1){
+      html+=`
+        <article class="session rest-day">
+          <h3>${day.toUpperCase()} · DESCANSO</h3>
+          <p>Día de recuperación. Descansa, hidrátate y permite que tus músculos se recuperen.</p>
+        </article>
+      `;
+      return;
+    }
+
+    const daily=exercisesForDay(dayIndex,sessions,ranked);
+
+    html+=`
+      <article class="session">
+        <h3>${day.toUpperCase()}</h3>
+        <p><strong>Enfoque:</strong> ${focus[dayIndex]}</p>
+        <p>${daily.length} ejercicios programados</p>
+    `;
+
+    daily.forEach(ex=>{
+      html+=`
+        <div class="workout-exercise">
+          <img src="${ex.image}" alt="${ex.name}">
+          <div>
+            <h4>${ex.name}</h4>
+            <p>${ex.muscle}</p>
+            <p>${ex.sets} series · ${ex.reps} repeticiones · ${ex.rest} s de descanso</p>
+          </div>
+          <button class="primary-btn start-exercise" data-exercise="${ex.id}">
+            COMENZAR
+          </button>
+        </div>
+      `;
+    });
+
+    html+=`</article>`;
+  });
+
+  document.getElementById("result").innerHTML=html;
 });
 
+/* GUÍA DE EJERCICIOS */
 document.getElementById("guide-grid").innerHTML=exercises.map(ex=>`
-<article class="exercise-card">
-<img src="${ex.image}" alt="${ex.name}">
-<div class="exercise-card-content">
-<h3>${ex.name}</h3><p>${ex.muscle}</p>
-<div class="exercise-details"><span>${ex.sets} series</span><span>${ex.reps} repeticiones</span><span>${ex.rest} s descanso</span></div>
-<ol>${ex.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
-<button class="primary-btn start-exercise" data-exercise="${ex.id}">INICIAR EJERCICIO</button>
-</div></article>`).join("");
+  <article class="exercise-card">
+    <img src="${ex.image}" alt="${ex.name}">
+    <div class="exercise-card-content">
+      <h3>${ex.name}</h3>
+      <p>${ex.muscle}</p>
+      <div class="exercise-details">
+        <span>${ex.sets} series</span>
+        <span>${ex.reps} repeticiones</span>
+        <span>${ex.rest} s descanso</span>
+      </div>
+      <ol>${ex.steps.map(step=>`<li>${step}</li>`).join("")}</ol>
+      <button class="primary-btn start-exercise" data-exercise="${ex.id}">
+        INICIAR EJERCICIO
+      </button>
+    </div>
+  </article>
+`).join("");
 
-let currentExercise=null,phase="idle",remaining=3,interval=null,currentSet=1,totalPhase=3;
+/* TEMPORIZADOR */
+let currentExercise=null;
+let phase="idle";
+let remaining=3;
+let interval=null;
+let currentSet=1;
+let totalPhase=3;
+
 const display=document.getElementById("timer-display");
 const phaseTitle=document.getElementById("timer-phase");
 const statusText=document.getElementById("timer-detail");
@@ -237,78 +453,144 @@ const repCount=document.getElementById("rep-count");
 const restCount=document.getElementById("rest-count");
 
 function showTimer(){
-display.textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");
-progress.style.width=((totalPhase-remaining)/totalPhase*100)+"%";
-if(currentExercise){
-setCount.textContent=currentSet+"/"+currentExercise.sets;
-repCount.textContent=currentExercise.reps;
-restCount.textContent=currentExercise.rest+"s";
+  display.textContent=
+    String(Math.floor(remaining/60)).padStart(2,"0")+":"+
+    String(remaining%60).padStart(2,"0");
+
+  progress.style.width=((totalPhase-remaining)/totalPhase*100)+"%";
+
+  if(currentExercise){
+    setCount.textContent=currentSet+"/"+currentExercise.sets;
+    repCount.textContent=currentExercise.reps;
+    restCount.textContent=currentExercise.rest+"s";
+  }
 }
+
+function stopInterval(){
+  if(interval){
+    clearInterval(interval);
+    interval=null;
+  }
 }
-function stopInterval(){if(interval){clearInterval(interval);interval=null;}}
+
 function beginPhase(next,seconds,title,detail){
-stopInterval();phase=next;remaining=seconds;totalPhase=seconds;
-phaseTitle.textContent=title;statusText.textContent=detail;showTimer();
+  stopInterval();
+  phase=next;
+  remaining=seconds;
+  totalPhase=seconds;
+  phaseTitle.textContent=title;
+  statusText.textContent=detail;
+  showTimer();
 }
+
 function runTimer(){
-if(interval||!currentExercise||phase==="done")return;
-interval=setInterval(()=>{
-remaining--;
-if(remaining<=0){advancePhase();}
-else{showTimer();}
-},1000);
+  if(interval||!currentExercise||phase==="done") return;
+
+  interval=setInterval(()=>{
+    remaining--;
+
+    if(remaining<=0){
+      advancePhase();
+    }else{
+      showTimer();
+    }
+  },1000);
 }
+
 function advancePhase(){
-if(phase==="prep"){
-beginPhase("exercise",currentExercise.duration,"¡ENTRENA!",currentExercise.reps+" repeticiones · Serie "+currentSet);
-}else if(phase==="exercise"&&currentSet<currentExercise.sets){
-beginPhase("rest",currentExercise.rest,"DESCANSO","Recupera energía para la siguiente serie.");
-}else if(phase==="rest"){
-currentSet++;
-beginPhase("prep",3,"PREPÁRATE","Siguiente serie: "+currentSet);
-}else{
-stopInterval();phase="done";remaining=0;
-phaseTitle.textContent="¡COMPLETADO!";
-statusText.textContent="Has terminado todas las series de "+currentExercise.name+".";
-display.textContent="00:00";progress.style.width="100%";
-return;
+  if(phase==="prep"){
+    beginPhase(
+      "exercise",
+      currentExercise.duration,
+      "¡ENTRENA!",
+      currentExercise.reps+" repeticiones · Serie "+currentSet
+    );
+  }else if(phase==="exercise"&&currentSet<currentExercise.sets){
+    beginPhase(
+      "rest",
+      currentExercise.rest,
+      "DESCANSO",
+      "Recupera energía para la siguiente serie."
+    );
+  }else if(phase==="rest"){
+    currentSet++;
+    beginPhase(
+      "prep",
+      3,
+      "PREPÁRATE",
+      "Siguiente serie: "+currentSet
+    );
+  }else{
+    stopInterval();
+    phase="done";
+    remaining=0;
+    phaseTitle.textContent="¡COMPLETADO!";
+    statusText.textContent="Has terminado todas las series de "+currentExercise.name+".";
+    display.textContent="00:00";
+    progress.style.width="100%";
+    return;
+  }
+
+  runTimer();
 }
-runTimer();
-}
+
 function startExercise(id){
-currentExercise=exercises.find(ex=>ex.id===id);
-if(!currentExercise)return;
-currentSet=1;
-document.getElementById("timer-image").src=currentExercise.image;
-exerciseTitle.textContent=currentExercise.name.toUpperCase();
-showPage("timer");
-beginPhase("prep",3,"PREPÁRATE","El ejercicio comienza en 3 segundos.");
-runTimer();
+  currentExercise=exercises.find(ex=>ex.id===id);
+  if(!currentExercise) return;
+
+  stopInterval();
+  currentSet=1;
+
+  document.getElementById("timer-image").src=currentExercise.image;
+  exerciseTitle.textContent=currentExercise.name.toUpperCase();
+
+  showPage("timer");
+  beginPhase(
+    "prep",
+    3,
+    "PREPÁRATE",
+    "El ejercicio comienza en 3 segundos."
+  );
+  runTimer();
 }
-document.addEventListener("click",e=>{
-const button=e.target.closest(".start-exercise");
-if(button)startExercise(button.dataset.exercise);
+
+document.addEventListener("click",event=>{
+  const button=event.target.closest(".start-exercise");
+  if(button) startExercise(button.dataset.exercise);
 });
+
 document.getElementById("start-timer").addEventListener("click",()=>{
-if(!currentExercise){
-phaseTitle.textContent="SELECCIONA UN EJERCICIO";
-statusText.textContent="Entra en Mi Plan o en la Guía y elige uno.";
-showPage("guide");
-return;
-}
-runTimer();
+  if(!currentExercise){
+    phaseTitle.textContent="SELECCIONA UN EJERCICIO";
+    statusText.textContent="Entra en Mi Plan o en la Guía y elige uno.";
+    showPage("guide");
+    return;
+  }
+
+  runTimer();
 });
+
 document.getElementById("pause-timer").addEventListener("click",()=>{
-stopInterval();statusText.textContent="TEMPORIZADOR EN PAUSA";
+  stopInterval();
+  statusText.textContent="TEMPORIZADOR EN PAUSA";
 });
+
 document.getElementById("reset-timer").addEventListener("click",()=>{
-stopInterval();
-if(currentExercise){
-currentSet=1;
-beginPhase("prep",3,"PREPÁRATE","Temporizador reiniciado. Pulsa iniciar.");
-}
+  stopInterval();
+
+  if(currentExercise){
+    currentSet=1;
+    beginPhase(
+      "prep",
+      3,
+      "PREPÁRATE",
+      "Temporizador reiniciado. Pulsa iniciar."
+    );
+  }
 });
+
 showTimer();
 </script>
+
 </body>
 </html>
