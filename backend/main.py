@@ -1,3 +1,5 @@
+import sqlite3
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -6,7 +8,7 @@ from typing import List
 
 app = FastAPI(
     title="FITSMART API",
-    description="Intelligent Fitness Optimization Platform",
+    description="Smart Fitness Optimization Platform",
     version="2.0.0"
 )
 
@@ -18,15 +20,24 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
-EXERCISES = [
-    {"name": "Push-ups", "muscle": "chest", "type": "strength", "equipment": "none", "level": "beginner"},
-    {"name": "Squats", "muscle": "legs", "type": "strength", "equipment": "none", "level": "beginner"},
-    {"name": "Plank", "muscle": "core", "type": "core", "equipment": "none", "level": "beginner"},
-    {"name": "Lunges", "muscle": "legs", "type": "strength", "equipment": "none", "level": "intermediate"},
-    {"name": "Dumbbell Row", "muscle": "back", "type": "strength", "equipment": "dumbbells", "level": "intermediate"},
-    {"name": "Jumping Jacks", "muscle": "full_body", "type": "cardio", "equipment": "none", "level": "beginner"},
-    {"name": "Burpees", "muscle": "full_body", "type": "cardio", "equipment": "none", "level": "advanced"}
-]
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATABASE_DIR = BASE_DIR / "database"
+DATABASE_PATH = DATABASE_DIR / "fitsmart.db"
+SCHEMA_PATH = DATABASE_DIR / "schema.sql"
+
+
+def get_connection():
+    connection = sqlite3.connect(DATABASE_PATH)
+    connection.row_factory = sqlite3.Row
+    return connection
+
+
+def initialize_database():
+    DATABASE_DIR.mkdir(exist_ok=True)
+
+    with get_connection() as connection:
+        schema = SCHEMA_PATH.read_text(encoding="utf-8")
+        connection.executescript(schema)
 
 
 class WorkoutRequest(BaseModel):
@@ -36,61 +47,9 @@ class WorkoutRequest(BaseModel):
     sessions_per_week: int = Field(default=3, ge=1, le=6)
 
 
-def calculate_score(exercise, goal, level, equipment):
-    score = 0
-
-    if exercise["equipment"] not in equipment:
-        return -1
-
-    score += 2
-
-    if exercise["level"] == level:
-        score += 3
-
-    if goal == "muscle_gain" and exercise["type"] == "strength":
-        score += 4
-    elif goal == "weight_loss" and exercise["type"] == "cardio":
-        score += 4
-    elif goal == "fitness" and exercise["muscle"] == "full_body":
-        score += 4
-
-    return score
-
-
-def optimize_workout(request):
-    ranked = []
-
-    for exercise in EXERCISES:
-        score = calculate_score(
-            exercise,
-            request.goal,
-            request.level,
-            request.equipment
-        )
-
-        if score >= 0:
-            ranked.append((score, exercise))
-
-    ranked.sort(key=lambda item: item[0], reverse=True)
-
-    selected = [item[1] for item in ranked]
-
-    plan = []
-
-    for index in range(request.sessions_per_week):
-        exercises = selected[index::request.sessions_per_week][:3]
-
-        plan.append({
-            "session": index + 1,
-            "exercises": exercises
-        })
-
-    return {
-        "goal": request.goal,
-        "level": request.level,
-        "sessions_per_week": request.sessions_per_week,
-        "optimized_plan": plan
-    }
+@app.on_event("startup")
+def startup():
+    initialize_database()
 
 
 @app.get("/")
@@ -106,12 +65,77 @@ def health():
     return {"status": "healthy"}
 
 
+@app.get("/exercises")
+def get_exercises():
+    with get_connection() as connection:
+        rows = connection.execute(
+            "SELECT * FROM exercises ORDER BY id"
+        ).fetchall()
+
+    return [dict(row) for row in rows]
+
+
 @app.post("/optimize")
 def create_workout(request: WorkoutRequest):
+
     if request.goal not in ["fitness", "muscle_gain", "weight_loss"]:
         raise HTTPException(status_code=400, detail="Invalid goal")
 
     if request.level not in ["beginner", "intermediate", "advanced"]:
         raise HTTPException(status_code=400, detail="Invalid level")
 
-    return optimize_workout(request)
+    with get_connection() as connection:
+        exercises = connection.execute(
+            "SELECT * FROM exercises"
+        ).fetchall()
+
+    ranked = []
+
+    for exercise in exercises:
+        item = dict(exercise)
+
+        if item["equipment"] not in request.equipment:
+            continue
+
+        score = 2
+
+        if item["difficulty"] == request.level:
+            score += 3
+
+        if request.goal == "muscle_gain" and item["exercise_type"] == "strength":
+            score += 4
+
+        elif request.goal == "weight_loss" and item["exercise_type"] == "cardio":
+            score += 4
+
+        elif request.goal == "fitness" and item["muscle_group"] == "full_body":
+            score += 4
+
+        ranked.append((score, item))
+
+    ranked.sort(key=lambda item: item[0], reverse=True)
+
+    selected = [item[1] for item in ranked]
+
+    if not selected:
+        raise HTTPException(
+            status_code=404,
+            detail="No exercises match the selected equipment"
+        )
+
+    plan = []
+
+    for index in range(request.sessions_per_week):
+        session_exercises = selected[index::request.sessions_per_week][:3]
+
+        plan.append({
+            "session": index + 1,
+            "exercises": session_exercises
+        })
+
+    return {
+        "goal": request.goal,
+        "level": request.level,
+        "sessions_per_week": request.sessions_per_week,
+        "optimized_plan": plan
+    }
