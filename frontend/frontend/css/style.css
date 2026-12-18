@@ -1,0 +1,77 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101820;
+    color: #f4f7f8;
+    min-height: 100vh;
+}
+
+header {
+    background: #172a35;
+    padding: 35px 20px;
+    text-align: center;
+    border-bottom: 3px solid #21c58e;
+}
+
+header h1 {
+    color: #21c58e;
+    font-size: 32px;
+    letter-spacing: 2px;
+}
+
+header p {
+    margin-top: 10px;
+    color: #b7c8ce;
+}
+
+main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 35px auto;
+}
+
+section {
+    background: #1b2b36;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    border: 1px solid #304652;
+}
+
+h2 {
+    color: #21c58e;
+    margin-bottom: 15px;
+}
+
+section p {
+    color: #d0dce1;
+    line-height: 1.6;
+}
+
+#profile-data,
+#training-plan {
+    background: #243945;
+    padding: 18px;
+    border-radius: 8px;
+    color: #d0dce1;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    main {
+        width: 94%;
+    }
+
+    section {
+        padding: 18px;
+    }
+}
