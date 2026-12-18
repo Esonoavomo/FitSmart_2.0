@@ -1,199 +1,314 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FITSMART 2.0</title>
-  <link rel="stylesheet" href="frontend/css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FITSMART 2.0</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b0f0c;color:#fff}
+.topbar{position:sticky;top:0;background:#0b0f0c;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 5%;border-bottom:1px solid #263329;z-index:10}
+.brand{color:#fff;font-size:28px;font-weight:900;text-decoration:none}
+.brand span,h1 span,h2 span{color:#39ff6a}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav-btn{background:transparent;color:#ddd;border:0;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer}
+.nav-btn.active{background:#39ff6a;color:#071109}
+main{width:min(1150px,92%);margin:auto;padding:42px 0 70px}
+.page{display:none}.page.active{display:block}
+.hero{padding:65px 7%;border-radius:28px;background:linear-gradient(135deg,#132016,#0e2b16 55%,#39ff6a);margin-bottom:24px}
+.eyebrow{color:#39ff6a;font-weight:900;letter-spacing:3px;font-size:13px;margin-bottom:15px}
+h1{font-size:clamp(42px,8vw,80px);line-height:.95;margin-bottom:20px}
+h2{font-size:clamp(28px,5vw,44px);margin-bottom:12px}
+p{color:#d4ddd6;line-height:1.6;font-size:18px}
+.primary-btn,.secondary-btn{border:0;border-radius:999px;padding:15px 24px;font-weight:900;cursor:pointer}
+.primary-btn{background:#39ff6a;color:#071109}
+.secondary-btn{background:#1c2820;color:#fff;border:1px solid #39ff6a}
+.dashboard{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px}
+.stat-card,.welcome-card,.panel,.result,.timer-panel,.session,.exercise-card{background:#141c16;border:1px solid #263329;border-radius:22px;padding:28px}
+.stat-card strong{display:block;color:#39ff6a;font-size:46px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label{display:block;font-weight:800;margin-bottom:8px}
+select{width:100%;padding:15px;border-radius:14px;background:#0b0f0c;color:#fff;border:1px solid #35463a;font-size:16px}
+form .primary-btn{grid-column:1/-1}
+.session{margin-top:22px}.session h3{color:#39ff6a;font-size:28px}
+.workout-exercise{display:flex;gap:20px;align-items:center;padding:18px 0;border-top:1px solid #263329}
+.workout-exercise img{width:130px;height:95px;object-fit:cover;border-radius:16px}
+.workout-exercise div:nth-child(2){flex:1}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.exercise-card{padding:0;overflow:hidden}
+.exercise-card img{width:100%;height:240px;object-fit:cover;display:block}
+.exercise-card-content{padding:26px}
+.exercise-details{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.exercise-details span{border:1px solid #35463a;color:#39ff6a;padding:8px 11px;border-radius:999px;font-weight:700;font-size:14px}
+.exercise-card ol{margin:0 0 22px 22px;color:#d4ddd6;line-height:1.7}
+.timer-panel{text-align:center;max-width:780px;margin:auto}
+.timer-panel img{width:100%;height:320px;object-fit:cover;border-radius:18px;margin-bottom:24px}
+#timer-phase{color:#39ff6a;font-weight:900;letter-spacing:3px}
+.timer-display{font-size:clamp(76px,16vw,130px);font-weight:900;margin:20px 0}
+.progress-bar{height:14px;background:#263329;border-radius:999px;overflow:hidden;margin:26px 0}
+#timer-progress{height:100%;width:0;background:#39ff6a}
+.timer-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.timer-stats div{background:#0b0f0c;border:1px solid #263329;border-radius:16px;padding:18px}
+.timer-stats strong{display:block;color:#39ff6a;font-size:28px}
+.timer-controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+footer{text-align:center;padding:28px;color:#93a398;border-top:1px solid #263329;font-weight:700}
+@media(max-width:760px){.topbar{flex-direction:column;align-items:flex-start}.dashboard,.guide-grid,form{grid-template-columns:1fr}.workout-exercise{flex-direction:column;align-items:flex-start}.workout-exercise img{width:100%;height:190px}}
+</style>
 </head>
 <body>
 
 <header class="topbar">
-  <div class="logo">FIT<span>SMART</span><small> 2.0</small></div>
-  <nav>
-    <button class="nav-btn active" data-page="home">INICIO</button>
-    <button class="nav-btn" data-page="plan">MI PLAN</button>
-    <button class="nav-btn" data-page="guide">GUÍA</button>
-    <button class="nav-btn" data-page="timer">TEMPORIZADOR</button>
-  </nav>
+<a href="#" class="brand">FIT<span>SMART</span> <small>2.0</small></a>
+<nav>
+<button class="nav-btn active" data-page="home">INICIO</button>
+<button class="nav-btn" data-page="plan">MI PLAN</button>
+<button class="nav-btn" data-page="guide">GUÍA</button>
+<button class="nav-btn" data-page="timer">TEMPORIZADOR</button>
+</nav>
 </header>
 
 <main>
+<section id="home" class="page active">
+<div class="hero">
+<p class="eyebrow">TU ENTRENAMIENTO INTELIGENTE</p>
+<h1>ENTRENA MEJOR.<br>EVOLUCIONA MÁS.</h1>
+<p>Organiza tus entrenamientos, aprende los ejercicios y controla tu tiempo.</p>
+<br>
+<button class="primary-btn" data-go="plan">CREAR MI ENTRENAMIENTO</button>
+</div>
+<div class="dashboard">
+<div class="stat-card"><strong>07</strong><span>Ejercicios disponibles</span></div>
+<div class="stat-card"><strong>04</strong><span>Secciones principales</span></div>
+<div class="stat-card"><strong>100%</strong><span>Entrenamiento personalizable</span></div>
+</div>
+<div class="welcome-card">
+<h2>BIENVENIDO A FITSMART</h2>
+<p>Una plataforma que organiza rutinas según tus objetivos, nivel y equipamiento.</p>
+</div>
+</section>
 
-  <section id="home" class="page active">
-    <div class="hero">
-      <p class="eyebrow">TU ENTRENAMIENTO INTELIGENTE</p>
-      <h1>ENTRENA MEJOR.<br>EVOLUCIONA MÁS.</h1>
-      <p>Organiza tus entrenamientos, aprende los ejercicios y controla tu tiempo.</p>
-      <button class="primary-btn" data-go="plan">CREAR MI ENTRENAMIENTO</button>
-    </div>
+<section id="plan" class="page">
+<p class="eyebrow">PLANIFICACIÓN PERSONALIZADA</p>
+<h1>MI <span>ENTRENAMIENTO</span></h1>
+<p>Configura tus preferencias para generar una rutina.</p>
+<br>
+<div class="panel">
+<form id="workout-form">
+<div><label>Objetivo</label>
+<select id="goal">
+<option value="fitness">Mejorar mi condición física</option>
+<option value="muscle_gain">Ganar músculo</option>
+<option value="weight_loss">Perder peso</option>
+</select></div>
+<div><label>Nivel</label>
+<select id="level">
+<option value="beginner">Principiante</option>
+<option value="intermediate">Intermedio</option>
+<option value="advanced">Avanzado</option>
+</select></div>
+<div><label>Equipamiento</label>
+<select id="equipment">
+<option value="none">Sin equipamiento</option>
+<option value="dumbbells">Mancuernas</option>
+<option value="all">Todo el equipamiento</option>
+</select></div>
+<div><label>Sesiones semanales</label>
+<select id="sessions">
+<option value="3">3 días</option>
+<option value="4">4 días</option>
+<option value="5">5 días</option>
+<option value="6">6 días</option>
+</select></div>
+<button type="submit" class="primary-btn">GENERAR ENTRENAMIENTO</button>
+</form>
+</div>
+<br>
+<div id="result" class="result"><p>Tu rutina aparecerá aquí después de generar el entrenamiento.</p></div>
+</section>
 
-    <div class="dashboard">
-      <div class="stat-card">
-        <strong>07</strong>
-        <span>Ejercicios disponibles</span>
-      </div>
-      <div class="stat-card">
-        <strong>04</strong>
-        <span>Secciones principales</span>
-      </div>
-      <div class="stat-card">
-        <strong>100%</strong>
-        <span>Entrenamiento personalizable</span>
-      </div>
-    </div>
+<section id="guide" class="page">
+<p class="eyebrow">APRENDE A ENTRENAR</p>
+<h1>GUÍA DE <span>EJERCICIOS</span></h1>
+<p>Consulta cómo realizar correctamente cada ejercicio.</p>
+<br>
+<div id="guide-grid" class="guide-grid"></div>
+</section>
 
-    <div class="welcome-card">
-      <h2>BIENVENIDO A FITSMART</h2>
-      <p>Una plataforma que organiza rutinas según tus objetivos, nivel y equipamiento.</p>
-    </div>
-  </section>
-
-  <section id="plan" class="page">
-    <div class="section-heading">
-      <p class="eyebrow">PLANIFICACIÓN PERSONALIZADA</p>
-      <h1>MI ENTRENAMIENTO</h1>
-      <p>Configura tus preferencias para generar una rutina.</p>
-    </div>
-
-    <div class="panel">
-      <form id="workout-form">
-        <div>
-          <label for="goal">Objetivo</label>
-          <select id="goal">
-            <option value="fitness">Mejorar mi condición física</option>
-            <option value="muscle_gain">Ganar músculo</option>
-            <option value="weight_loss">Perder peso</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="level">Nivel</label>
-          <select id="level">
-            <option value="beginner">Principiante</option>
-            <option value="intermediate">Intermedio</option>
-            <option value="advanced">Avanzado</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="equipment">Equipamiento</label>
-          <select id="equipment">
-            <option value="none">Sin equipamiento</option>
-            <option value="dumbbells">Mancuernas</option>
-            <option value="all">Todo el equipamiento</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="sessions">Sesiones semanales</label>
-          <select id="sessions">
-            <option value="3">3 días</option>
-            <option value="4">4 días</option>
-            <option value="5">5 días</option>
-            <option value="6">6 días</option>
-          </select>
-        </div>
-
-        <button type="submit" class="primary-btn">GENERAR ENTRENAMIENTO</button>
-      </form>
-    </div>
-
-    <div id="result" class="result">
-      <p>Tu rutina aparecerá aquí después de generar el entrenamiento.</p>
-    </div>
-  </section>
-
-  <section id="guide" class="page">
-    <div class="section-heading">
-      <p class="eyebrow">APRENDE A ENTRENAR</p>
-      <h1>GUÍA DE EJERCICIOS</h1>
-      <p>Consulta cómo realizar correctamente cada ejercicio.</p>
-    </div>
-
-    <div class="guide-grid">
-      <article class="guide-card">
-        <span class="number">01</span>
-        <h2>FLEXIONES</h2>
-        <p><b>Músculos:</b> Pecho y brazos.</p>
-        <ol>
-          <li>Coloca las manos en el suelo.</li>
-          <li>Mantén el cuerpo recto.</li>
-          <li>Flexiona los codos y baja el pecho.</li>
-          <li>Empuja para volver a la posición inicial.</li>
-        </ol>
-        <button class="secondary-btn" data-timer="30">TEMPORIZAR 30 S</button>
-      </article>
-
-      <article class="guide-card">
-        <span class="number">02</span>
-        <h2>SENTADILLAS</h2>
-        <p><b>Músculos:</b> Piernas y glúteos.</p>
-        <ol>
-          <li>Separa los pies al ancho de los hombros.</li>
-          <li>Flexiona las rodillas y lleva la cadera atrás.</li>
-          <li>Mantén la espalda estable.</li>
-          <li>Regresa a la posición inicial.</li>
-        </ol>
-        <button class="secondary-btn" data-timer="30">TEMPORIZAR 30 S</button>
-      </article>
-
-      <article class="guide-card">
-        <span class="number">03</span>
-        <h2>PLANCHA</h2>
-        <p><b>Músculos:</b> Abdomen y zona central.</p>
-        <ol>
-          <li>Apoya los antebrazos en el suelo.</li>
-          <li>Extiende las piernas.</li>
-          <li>Mantén el cuerpo alineado.</li>
-          <li>Contrae el abdomen y respira.</li>
-        </ol>
-        <button class="secondary-btn" data-timer="30">TEMPORIZAR 30 S</button>
-      </article>
-
-      <article class="guide-card">
-        <span class="number">04</span>
-        <h2>ZANCADAS</h2>
-        <p><b>Músculos:</b> Piernas y glúteos.</p>
-        <ol>
-          <li>Colócate de pie.</li>
-          <li>Da un paso hacia delante.</li>
-          <li>Flexiona ambas rodillas con control.</li>
-          <li>Regresa y cambia de pierna.</li>
-        </ol>
-        <button class="secondary-btn" data-timer="30">TEMPORIZAR 30 S</button>
-      </article>
-    </div>
-  </section>
-
-  <section id="timer" class="page">
-    <div class="section-heading">
-      <p class="eyebrow">CONTROL DEL ENTRENAMIENTO</p>
-      <h1>TEMPORIZADOR</h1>
-      <p>Controla el tiempo de tus ejercicios y descansos.</p>
-    </div>
-
-    <div class="timer-panel">
-      <label for="timer-input">Duración en segundos</label>
-      <input id="timer-input" type="number" min="1" max="3600" value="30">
-
-      <div id="timer-display" class="timer-display">00:30</div>
-      <p id="timer-status">LISTO PARA ENTRENAR</p>
-
-      <div class="timer-controls">
-        <button id="start-timer" class="primary-btn">INICIAR</button>
-        <button id="pause-timer" class="secondary-btn">PAUSAR</button>
-        <button id="reset-timer" class="secondary-btn">REINICIAR</button>
-      </div>
-    </div>
-  </section>
-
+<section id="timer" class="page">
+<p class="eyebrow">CONTROL DEL ENTRENAMIENTO</p>
+<h1><span>TEMPORIZADOR</span></h1>
+<br>
+<div class="timer-panel">
+<img id="timer-image" src="https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=900" alt="Ejercicio">
+<h2 id="timer-exercise">SELECCIONA UN EJERCICIO</h2>
+<p id="timer-phase">PREPARACIÓN</p>
+<div id="timer-display" class="timer-display">00:03</div>
+<p id="timer-detail">Selecciona un ejercicio para comenzar.</p>
+<div class="progress-bar"><div id="timer-progress"></div></div>
+<div class="timer-stats">
+<div><strong id="set-count">0/3</strong><span>Series</span></div>
+<div><strong id="rep-count">0</strong><span>Repeticiones</span></div>
+<div><strong id="rest-count">45s</strong><span>Descanso</span></div>
+</div>
+<div class="timer-controls">
+<button id="start-timer" class="primary-btn">INICIAR</button>
+<button id="pause-timer" class="secondary-btn">PAUSAR</button>
+<button id="reset-timer" class="secondary-btn">REINICIAR</button>
+</div>
+</div>
+</section>
 </main>
 
-<footer>
-  FITSMART 2.0 · SMART WORKOUT PLATFORM
-</footer>
+<footer>FITSMART 2.0 · SMART WORKOUT PLATFORM</footer>
 
-<script src="frontend/js/app.js"></script>
+<script>
+"use strict";
+const pages=document.querySelectorAll(".page");
+const navButtons=document.querySelectorAll(".nav-btn");
+function showPage(id){
+pages.forEach(p=>p.classList.toggle("active",p.id===id));
+navButtons.forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+window.scrollTo({top:0,behavior:"smooth"});
+}
+navButtons.forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+document.querySelector(".brand").addEventListener("click",e=>{e.preventDefault();showPage("home");});
+
+const exercises=[
+{id:"pushups",name:"Flexiones",muscle:"Pecho, hombros y tríceps",type:"strength",level:"beginner",equipment:"none",reps:12,sets:3,rest:45,duration:30,image:"https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=900",steps:["Coloca las manos en el suelo.","Mantén el cuerpo alineado.","Baja el pecho flexionando los codos.","Empuja para volver a subir."]},
+{id:"squats",name:"Sentadillas",muscle:"Piernas y glúteos",type:"strength",level:"beginner",equipment:"none",reps:15,sets:3,rest:45,duration:30,image:"https://images.unsplash.com/photo-1566241142559-40e1dab266c6?w=900",steps:["Separa los pies.","Lleva la cadera hacia atrás.","Flexiona las rodillas.","Empuja el suelo para subir."]},
+{id:"plank",name:"Plancha",muscle:"Abdomen y zona central",type:"core",level:"beginner",equipment:"none",reps:1,sets:3,rest:45,duration:30,image:"https://images.unsplash.com/photo-1566241142559-40e1dab266c6?w=900",steps:["Apoya los antebrazos.","Extiende las piernas.","Mantén el cuerpo alineado.","Contrae el abdomen."]},
+{id:"lunges",name:"Zancadas",muscle:"Piernas y glúteos",type:"strength",level:"intermediate",equipment:"none",reps:10,sets:3,rest:45,duration:30,image:"https://images.unsplash.com/photo-1434596922112-19c563067271?w=900",steps:["Colócate de pie.","Da un paso adelante.","Flexiona ambas rodillas.","Regresa y cambia de pierna."]},
+{id:"rowing",name:"Remo con mancuernas",muscle:"Espalda y brazos",type:"strength",level:"intermediate",equipment:"dumbbells",reps:12,sets:3,rest:60,duration:30,image:"https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=900",steps:["Inclina el tronco.","Extiende los brazos.","Lleva los codos hacia atrás.","Baja lentamente."]},
+{id:"jumping",name:"Jumping Jacks",muscle:"Cuerpo completo",type:"cardio",level:"beginner",equipment:"none",reps:20,sets:3,rest:45,duration:30,image:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=900",steps:["Pies juntos.","Salta separando los pies.","Eleva los brazos.","Vuelve al inicio."]},
+{id:"burpees",name:"Burpees",muscle:"Cuerpo completo",type:"cardio",level:"advanced",equipment:"none",reps:8,sets:3,rest:60,duration:30,image:"https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=900",steps:["Comienza de pie.","Apoya las manos.","Lleva los pies atrás y vuelve.","Levántate con un salto."]}
+];
+
+function scoreExercise(ex,goal,level){
+let score=1;
+if(ex.level===level)score+=3;
+if(goal==="muscle_gain"&&ex.type==="strength")score+=5;
+if(goal==="weight_loss"&&ex.type==="cardio")score+=5;
+if(goal==="fitness")score+=2;
+return score;
+}
+
+document.getElementById("workout-form").addEventListener("submit",e=>{
+e.preventDefault();
+const goal=document.getElementById("goal").value;
+const level=document.getElementById("level").value;
+const equipment=document.getElementById("equipment").value;
+const sessions=Number(document.getElementById("sessions").value);
+const ranked=exercises
+.filter(ex=>equipment==="all"||ex.equipment==="none"||ex.equipment===equipment)
+.map(ex=>({...ex,score:scoreExercise(ex,goal,level)}))
+.sort((a,b)=>b.score-a.score);
+const goalNames={fitness:"Condición física",muscle_gain:"Ganar músculo",weight_loss:"Perder peso"};
+let html=`<p class="eyebrow">TU PLAN PERSONALIZADO</p><h2>RUTINA <span>GENERADA</span></h2><p>${goalNames[goal]} · ${sessions} sesiones semanales</p>`;
+for(let i=0;i<sessions;i++){
+const daily=ranked.filter((ex,index)=>index%sessions===i);
+html+=`<article class="session"><h3>SESIÓN ${i+1}</h3><p>${daily.length} ejercicios</p>`;
+daily.forEach(ex=>{
+html+=`<div class="workout-exercise"><img src="${ex.image}" alt="${ex.name}"><div><h4>${ex.name}</h4><p>${ex.muscle}</p><p>${ex.sets} series · ${ex.reps} repeticiones · ${ex.rest} s descanso</p></div><button class="primary-btn start-exercise" data-exercise="${ex.id}">COMENZAR</button></div>`;
+});
+html+=`</article>`;
+}
+document.getElementById("result").innerHTML=html;
+});
+
+document.getElementById("guide-grid").innerHTML=exercises.map(ex=>`
+<article class="exercise-card">
+<img src="${ex.image}" alt="${ex.name}">
+<div class="exercise-card-content">
+<h3>${ex.name}</h3><p>${ex.muscle}</p>
+<div class="exercise-details"><span>${ex.sets} series</span><span>${ex.reps} repeticiones</span><span>${ex.rest} s descanso</span></div>
+<ol>${ex.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+<button class="primary-btn start-exercise" data-exercise="${ex.id}">INICIAR EJERCICIO</button>
+</div></article>`).join("");
+
+let currentExercise=null,phase="idle",remaining=3,interval=null,currentSet=1,totalPhase=3;
+const display=document.getElementById("timer-display");
+const phaseTitle=document.getElementById("timer-phase");
+const statusText=document.getElementById("timer-detail");
+const exerciseTitle=document.getElementById("timer-exercise");
+const progress=document.getElementById("timer-progress");
+const setCount=document.getElementById("set-count");
+const repCount=document.getElementById("rep-count");
+const restCount=document.getElementById("rest-count");
+
+function showTimer(){
+display.textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");
+progress.style.width=((totalPhase-remaining)/totalPhase*100)+"%";
+if(currentExercise){
+setCount.textContent=currentSet+"/"+currentExercise.sets;
+repCount.textContent=currentExercise.reps;
+restCount.textContent=currentExercise.rest+"s";
+}
+}
+function stopInterval(){if(interval){clearInterval(interval);interval=null;}}
+function beginPhase(next,seconds,title,detail){
+stopInterval();phase=next;remaining=seconds;totalPhase=seconds;
+phaseTitle.textContent=title;statusText.textContent=detail;showTimer();
+}
+function runTimer(){
+if(interval||!currentExercise||phase==="done")return;
+interval=setInterval(()=>{
+remaining--;
+if(remaining<=0){advancePhase();}
+else{showTimer();}
+},1000);
+}
+function advancePhase(){
+if(phase==="prep"){
+beginPhase("exercise",currentExercise.duration,"¡ENTRENA!",currentExercise.reps+" repeticiones · Serie "+currentSet);
+}else if(phase==="exercise"&&currentSet<currentExercise.sets){
+beginPhase("rest",currentExercise.rest,"DESCANSO","Recupera energía para la siguiente serie.");
+}else if(phase==="rest"){
+currentSet++;
+beginPhase("prep",3,"PREPÁRATE","Siguiente serie: "+currentSet);
+}else{
+stopInterval();phase="done";remaining=0;
+phaseTitle.textContent="¡COMPLETADO!";
+statusText.textContent="Has terminado todas las series de "+currentExercise.name+".";
+display.textContent="00:00";progress.style.width="100%";
+return;
+}
+runTimer();
+}
+function startExercise(id){
+currentExercise=exercises.find(ex=>ex.id===id);
+if(!currentExercise)return;
+currentSet=1;
+document.getElementById("timer-image").src=currentExercise.image;
+exerciseTitle.textContent=currentExercise.name.toUpperCase();
+showPage("timer");
+beginPhase("prep",3,"PREPÁRATE","El ejercicio comienza en 3 segundos.");
+runTimer();
+}
+document.addEventListener("click",e=>{
+const button=e.target.closest(".start-exercise");
+if(button)startExercise(button.dataset.exercise);
+});
+document.getElementById("start-timer").addEventListener("click",()=>{
+if(!currentExercise){
+phaseTitle.textContent="SELECCIONA UN EJERCICIO";
+statusText.textContent="Entra en Mi Plan o en la Guía y elige uno.";
+showPage("guide");
+return;
+}
+runTimer();
+});
+document.getElementById("pause-timer").addEventListener("click",()=>{
+stopInterval();statusText.textContent="TEMPORIZADOR EN PAUSA";
+});
+document.getElementById("reset-timer").addEventListener("click",()=>{
+stopInterval();
+if(currentExercise){
+currentSet=1;
+beginPhase("prep",3,"PREPÁRATE","Temporizador reiniciado. Pulsa iniciar.");
+}
+});
+showTimer();
+</script>
 </body>
 </html>
